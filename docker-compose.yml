@@ -1,0 +1,16 @@
+---
+services:
+  sons-of-the-forest:
+    platform: linux/amd64
+    image: indifferentbroccoli/sons-of-the-forest-server-docker
+    restart: unless-stopped
+    container_name: sons-of-the-forest
+    stop_grace_period: 90s
+    ports:
+      - 8766:8766/udp
+      - 27016:27016/udp
+      - 9700:9700/udp
+    env_file:
+      - .env
+    volumes:
+      - ./sons-of-the-forest:/home/steam/sons-of-the-forest
